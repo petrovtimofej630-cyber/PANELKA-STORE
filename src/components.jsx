@@ -1,0 +1,6 @@
+import {Windows,Gamepad2,Smartphone,Monitor,Star,Heart} from 'lucide-react'
+export const Cover=({g,h})=><div className="cover" style={{height:h,background:g.cover?`url(${g.cover}) center/cover`:`linear-gradient(135deg,hsl(${g.hue} 60% 38%),hsl(${(g.hue+50)%360} 50% 12%))`}}>{!g.cover&&<Gamepad2 size={42} opacity={.35}/>}</div>
+export const Plat=({p})=><span className="plat">{p.includes('Windows')&&<Monitor size={14}/>}{p.includes('Android')&&<Smartphone size={14}/>}</span>
+export const Price=({v})=>v?<span className="tag">{v} ₽</span>:<span className="tag free">Бесплатно</span>
+export const Card=({g,open,fav,toggle})=><div className="card" onClick={()=>open(g.id)}><Cover g={g} h={130}/><div className="cb"><b>{g.title}</b><div className="row"><Price v={g.price}/>{g.studio&&<span className="tag pg">PANELKA</span>}</div><div className="row"><Plat p={g.platforms}/>{g.rating&&<span className="rt"><Star size={13} fill="#e5e5e5"/>{g.rating}</span>}<button className={'ic '+(fav?'on':'')} onClick={e=>{e.stopPropagation();toggle(g.id)}}><Heart size={16} fill={fav?'#fff':'none'}/></button></div></div></div>
+export const Row=({title,icon,games,...p})=>games.length?<section><h2>{icon}{title}</h2><div className="hs">{games.map(g=><Card key={g.id} g={g} fav={p.favs.includes(g.id)} {...p}/>)}</div></section>:null
